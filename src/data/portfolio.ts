@@ -203,13 +203,13 @@ export const PORTFOLIO_DATA = {
       icon: Briefcase,
       label: 'LinkedIn',
       value: 'LinkedIn Profile',
-      href: 'https://linkedin.com',
+      href: 'https://www.linkedin.com/in/muazam-ali-212b5431b/',
     },
     {
       icon: Code2,
       label: 'GitHub',
       value: 'GitHub Profile',
-      href: 'https://github.com',
+      href: 'https://github.com/muazamalisarwar',
     },
   ]
 };
