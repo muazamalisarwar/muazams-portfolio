@@ -36,7 +36,7 @@ const HeroParticles = () => {
     };
     
     const resizeCanvas = () => {
-      const dpr = window.devicePixelRatio || 1;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5); // Cap DPR for performance
       canvas.width = window.innerWidth * dpr;
       canvas.height = window.innerHeight * dpr;
       ctx.scale(dpr, dpr);
@@ -195,7 +195,6 @@ const HeroParticles = () => {
     <canvas
       ref={canvasRef}
       className="absolute inset-0 z-[5] pointer-events-none"
-      style={{ mixBlendMode: 'screen' }}
     />
   );
 };

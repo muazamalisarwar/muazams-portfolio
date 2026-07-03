@@ -64,22 +64,27 @@ const HeroSection = () => {
     }
   }, []);
 
-  // Auto-mute video when scrolling past hero
+  // Pause video and auto-mute when scrolling past hero to save performance
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
+        const v = videoRef.current;
+        if (!v) return;
+        
         if (!entry.isIntersecting) {
-          const v = videoRef.current;
-          if (v && !v.muted) {
+          v.pause();
+          if (!v.muted) {
             v.muted = true;
             setMuted(true);
           }
+        } else {
+          v.play().catch(() => {});
         }
       },
-      { threshold: 0, rootMargin: '-50% 0px 0px 0px' }
+      { threshold: 0 }
     );
     observer.observe(section);
     return () => observer.disconnect();
@@ -98,8 +103,9 @@ const HeroSection = () => {
   useGSAP(() => {
     // Parallax background effect
     if (bgWrapperRef.current && sectionRef.current) {
+      gsap.set(bgWrapperRef.current, { willChange: 'transform' });
       gsap.to(bgWrapperRef.current, {
-        y: '30%',
+        yPercent: 30,
         ease: 'none',
         scrollTrigger: {
           trigger: sectionRef.current,
