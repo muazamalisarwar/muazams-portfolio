@@ -7,6 +7,7 @@ import FadeIn from './FadeIn';
 import Preloader from './Preloader';
 import HeroParticles from './HeroParticles';
 import Magnet from './Magnet';
+import { PORTFOLIO_DATA } from '@/data/portfolio';
 
 gsap.registerPlugin(ScrollTrigger);
 const NAV_LINKS = [
@@ -238,7 +239,7 @@ const HeroSection = () => {
 
             <FadeIn delay={0.85} y={20}>
               <p className="mt-5 md:mt-7 text-[10px] sm:text-xs md:text-sm font-medium uppercase tracking-[0.3em] text-white/75">
-                Full Stack Developer · Android Applications · AI/ML & Computer Vision
+                {PORTFOLIO_DATA.personalInfo.role}
               </p>
             </FadeIn>
           </div>

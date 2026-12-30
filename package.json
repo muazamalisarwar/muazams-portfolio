@@ -11,6 +11,7 @@
   "dependencies": {
     "@ai-sdk/google": "^4.0.6",
     "@ai-sdk/react": "^4.0.12",
+    "@fontsource/kanit": "^6.0.1",
     "@google/generative-ai": "^0.24.1",
     "@gsap/react": "^2.1.2",
     "@types/three": "^0.184.1",

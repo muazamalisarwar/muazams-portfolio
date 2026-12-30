@@ -3,32 +3,48 @@ import { Mail, MessageCircle, Briefcase, Code2 } from 'lucide-react';
 export const PORTFOLIO_DATA = {
   personalInfo: {
     name: 'Muazam Ali',
-    role: 'Full Stack Developer & AI/ML Enthusiast',
+    role: 'AI/ML Developer & Generative AI Engineer',
+    location: 'Lahore, Pakistan',
     email: 'muazamalisarwarofficial@gmail.com',
     phone: '+92 326 8848703',
   },
   about: {
-    text: "Results-driven Computer Science student at University of Education Lahore with hands-on experience in full stack development, Android applications, and AI/ML-based computer vision systems. Proficient in Python, Java, C++, and JavaScript with practical knowledge of RESTful APIs, OOP design patterns, Firebase, and SQL/NoSQL databases. Seeking a Software Development or AI/ML internship to contribute to real-world engineering teams.",
+    text: "AI/ML developer and Computer Science student at the University of Education Lahore, building intelligent applications with Python, FastAPI, and Generative AI. My work spans LLMs, RAG pipelines, embeddings, semantic search, and computer vision. I developed Magic Fill, an AI-powered browser extension for intelligent form detection and automated form completion, and contributed to DocTalks and Ekkel Lens during my internship at Ekkel AI.",
     skills: [
-      {
-        label: 'Programming Languages',
-        items: ['Python', 'Java', 'C++', 'JavaScript', 'HTML', 'CSS'],
-      },
-      {
-        label: 'Mobile Development',
-        items: ['Android Studio', 'Firebase', 'XML Layouts'],
-      },
-      {
-        label: 'AI / ML & Computer Vision',
-        items: ['OpenCV', 'MediaPipe', 'TensorFlow', 'scikit-learn', 'Pandas', 'NumPy'],
-      },
-      {
-        label: 'Frameworks & Tools',
-        items: ['React.js', 'Node.js', 'Spring Boot', 'Git/GitHub', 'MySQL', 'Oracle 21c', 'RESTful APIs', 'Postman'],
-      },
+      { label: 'Generative AI & LLMs', items: ['Generative AI', 'LLMs', 'RAG Pipelines', 'LLM Fine-tuning', 'Prompt Engineering', 'AI Agents'] },
+      { label: 'Retrieval & Documents', items: ['Vector Databases', 'Embeddings', 'Semantic Search', 'OCR', 'Text Extraction', 'Intelligent Chunking'] },
+      { label: 'Machine Learning', items: ['Machine Learning', 'Deep Learning', 'NLP', 'Computer Vision', 'OpenCV', 'MediaPipe', 'TensorFlow', 'scikit-learn', 'Pandas', 'NumPy'] },
+      { label: 'Backend & Tools', items: ['Python', 'FastAPI', 'REST APIs', 'Model Integration', 'SQL', 'Git/GitHub'] },
+      { label: 'Software Development', items: ['Java', 'C++', 'JavaScript', 'React.js', 'Node.js', 'Firebase'] },
     ],
   },
   experience: [
+    {
+      company: 'NETSOL Technologies',
+      role: 'AI/ML Trainee — NIAI x NAVTTC Program',
+      duration: '09/2026 – 12/2026',
+      location: 'Lahore',
+      points: [
+        'Developed Magic Fill, an AI-powered form-filling solution using LLMs, RAG pipelines, embeddings, and semantic search.',
+        'Implemented intelligent field matching and contextual retrieval to automate personal information retrieval and form completion.',
+        'Integrated AI models into applications with FastAPI and REST APIs.',
+        'Practiced data preprocessing, feature engineering, model training, and evaluation through Python, Machine Learning, Deep Learning, and Generative AI projects.',
+        'Explored NLP, Computer Vision, AI agents, and workflow automation through practical use cases.',
+      ],
+    },
+    {
+      company: 'Ekkel AI',
+      role: 'AI/ML Engineering Intern',
+      duration: '05/2026 – 08/2026',
+      location: 'Lahore',
+      points: [
+        'Contributed to DocTalks and Ekkel Lens using Python, LLMs, and Generative AI.',
+        'Implemented RAG, vector embeddings, semantic search, and prompt engineering for contextual information retrieval.',
+        'Developed backend services with FastAPI, REST APIs, and third-party LLM integrations.',
+        'Worked on document intelligence, OCR, text extraction, intelligent chunking, and context-aware retrieval pipelines.',
+        'Explored Agentic AI, NLP, Computer Vision, and AI workflow automation.',
+      ],
+    },
     {
       company: 'Askari Colony Management (ACM)',
       role: 'Software Development Intern — ERP',
@@ -59,28 +75,44 @@ export const PORTFOLIO_DATA = {
   education: [
     {
       degree: 'ICS With Physics',
-      school: 'Lahore College Boys',
+      school: 'Lahore College Boys Guldasht Town',
       duration: '01/2021 – 12/2022',
       location: 'Lahore',
       cgpa: '',
       description: ''
     },
     {
-      degree: 'COMPUTER SCIENCE (ADP)',
+      degree: 'Associate Degree in Computer Science',
       school: 'Minhaj University Lahore',
       duration: '04/2023 – 07/2025',
       location: 'Lahore',
       cgpa: '3.74',
-      description: ''
+      description: 'Gold Medalist'
     },
     {
       degree: 'BS Computer Science (7th Semester)',
-      school: 'University Of Education',
-      duration: '08/2025 – Current',
+      school: 'University of Education Lahore',
+      duration: '',
       location: 'Lahore',
-      cgpa: '3.65',
+      cgpa: '3.53',
       description: 'Studying Bachelor of Science in Computer Science with a strong foundation in programming, software development, and problem-solving. Gained practical experience through academic projects and hands-on laboratory work.'
     }
+  ],
+  aiProjects: [
+    {
+      name: 'Magic Fill',
+      context: 'Developed during the NIAI x NAVTTC program',
+      description: 'AI-powered browser extension for intelligent form detection, semantic field matching, and automated form completion. Uses contextual retrieval to connect personal information with the right form fields.',
+      technologies: ['Python', 'FastAPI', 'LLMs', 'RAG', 'Embeddings', 'Semantic Search'],
+      sourceUrl: 'https://github.com/muazamalisarwar/Magic_Fill-personal-information-memory-',
+    },
+    {
+      name: 'DocTalks & Ekkel Lens',
+      context: 'Internship contributions · Ekkel AI',
+      description: 'Contributed to AI-powered solutions using Python, LLMs, and Generative AI. Work included document intelligence, OCR, text extraction, intelligent chunking, and context-aware retrieval pipelines.',
+      technologies: ['Generative AI', 'RAG', 'OCR', 'FastAPI', 'Vector Embeddings'],
+      sourceUrl: '',
+    },
   ],
   projects: [
     {
@@ -130,44 +162,15 @@ export const PORTFOLIO_DATA = {
     },
   ],
   services: [
-    {
-      number: '01',
-      title: 'Front End Development',
-      description:
-        'Building responsive, performant web apps with modern frameworks like React and Next.js, focusing on pixel-perfect, accessible, and engaging user interfaces.',
-    },
-    {
-      number: '02',
-      title: 'Database Development',
-      description:
-        'Designing, optimizing, and managing scalable database architectures using SQL and NoSQL solutions for secure and efficient data storage and retrieval.',
-    },
-    {
-      number: '03',
-      title: 'AI/ML Development',
-      description:
-        'Integrating intelligent systems and machine learning models to build data-driven applications, utilizing modern AI tools and large language model APIs.',
-    },
-    {
-      number: '04',
-      title: 'Full Stack Development',
-      description:
-        'Bridging the gap between intuitive user interfaces and robust server-side logic to deliver complete, end-to-end applications seamlessly.',
-    },
-    {
-      number: '05',
-      title: 'Software Development',
-      description:
-        'Engineering custom software solutions tailored to business needs with clean, maintainable code, robust architecture, and modern best practices.',
-    },
-    {
-      number: '06',
-      title: 'Back End Development',
-      description:
-        'Developing secure and scalable server-side applications, APIs, and microservices to power dynamic digital platforms efficiently.',
-    },
+    { number: '01', title: 'Generative AI Applications', description: 'Integrating LLMs, prompt engineering, and AI agents into practical applications and automated workflows.' },
+    { number: '02', title: 'RAG & Semantic Search', description: 'Building retrieval pipelines with embeddings, vector databases, and contextual search to connect applications with relevant information.' },
+    { number: '03', title: 'Document Intelligence', description: 'Combining OCR, text extraction, intelligent chunking, and retrieval to make documents useful in AI-powered applications.' },
+    { number: '04', title: 'Machine Learning & Vision', description: 'Working across preprocessing, feature engineering, model training, and evaluation, with computer vision applications using OpenCV and MediaPipe.' },
+    { number: '05', title: 'AI Backend Development', description: 'Building Python and FastAPI services, REST APIs, and model integrations that connect AI capabilities with usable products.' },
+    { number: '06', title: 'Workflow Automation', description: 'Automating repetitive tasks with intelligent field matching, contextual retrieval, and AI-powered form completion.' },
   ],
   certifications: [
+    { name: 'NAVTTC NIAI @ NETSOL', issuer: 'NIAI x NAVTTC · NETSOL Technologies' },
     { name: 'AI Fluency Framework & Foundations', issuer: 'Anthropic', image: '/certificates/AI Fluency Framework & Foundations_By Anthropic.png' },
     { name: 'Fundamentals of Machine Learning', issuer: 'Saylor Academy', image: '/certificates/Fundamentals of Machine Learning.png' },
     { name: 'Claude Platform 101', issuer: 'Anthropic', image: '/certificates/Claude Platform 101_By Anthropic.png' },

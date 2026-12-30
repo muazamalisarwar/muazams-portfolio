@@ -4,6 +4,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import FadeIn from './FadeIn';
 import LiveProjectButton from './LiveProjectButton';
 import { PORTFOLIO_DATA } from '@/data/portfolio';
+import AIProjectCards from './AIProjectCards';
 
 interface ProjectData {
   number: string;
@@ -145,6 +146,7 @@ const ProjectsSection = () => {
         </h2>
       </FadeIn>
 
+      <AIProjectCards />
       <div ref={containerRef} className="mx-auto max-w-7xl">
         {PORTFOLIO_DATA.projects.map((project, i) => (
           <ProjectCard

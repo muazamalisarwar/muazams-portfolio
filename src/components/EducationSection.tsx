@@ -134,10 +134,10 @@ const EducationSection = () => {
                         {edu.school}
                       </h3>
                       <div className={`flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 ${isEven ? 'md:justify-end' : ''}`}>
-                        <p className="text-sm uppercase tracking-widest text-[#D7E2EA]/60 font-light">
-                          {edu.duration}
-                        </p>
-                        <span className="hidden sm:inline text-[#D7E2EA]/30">•</span>
+                        {edu.duration && <>
+                          <p className="text-sm uppercase tracking-widest text-[#D7E2EA]/60 font-light">{edu.duration}</p>
+                          <span className="hidden sm:inline text-[#D7E2EA]/30">•</span>
+                        </>}
                         <p className="text-xs uppercase tracking-widest text-[#D7E2EA]/40 font-light">
                           {edu.location}
                         </p>

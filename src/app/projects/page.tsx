@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Code2, ExternalLink, ArrowLeft } from 'lucide-react';
 import FadeIn from '@/components/FadeIn';
+import AIProjectCards from '@/components/AIProjectCards';
 
 const ALL_PROJECTS = [
   { id: 1, title: 'Bank Management System', category: 'C/C++', lang: 'C++', color: '#61bafb', link: 'https://github.com/muazamalisarwar/Bank-Management' },
@@ -63,11 +64,14 @@ export default function ProjectsPage() {
               ls ./projects
             </h1>
             <p className="text-[#D7E2EA]/60 text-lg md:text-xl font-light">
-              <span className="text-[#00ff41]">#</span> {ALL_PROJECTS.length} repositories. Sorted by impact.
+              <span className="text-[#00ff41]">#</span> Featured AI work and {ALL_PROJECTS.length} software projects.
             </p>
           </div>
         </FadeIn>
 
+        <h2 className="mb-8 text-2xl font-medium">Featured AI work</h2>
+        <AIProjectCards />
+        <h2 className="mb-8 text-2xl font-medium">More projects</h2>
         {/* Filters */}
         <FadeIn delay={0.1} y={30}>
           <div className="flex flex-wrap items-center gap-2 md:gap-4 mb-12 md:mb-16">
