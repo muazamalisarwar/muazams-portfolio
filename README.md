@@ -1,6 +1,6 @@
 # Muazam Ali — Portfolio
 
-Next.js portfolio for Muazam Ali, AI/ML Developer and Generative AI Engineer.
+A focused AI/ML portfolio built with Next.js. The site uses a responsive editorial layout, system fonts, and server-rendered content.
 
 ## Development
 
@@ -17,15 +17,20 @@ npm run start
 npm run lint
 ```
 
-The project has existing ESLint findings in animation and API components. The CV content update does not add findings. Kanit is bundled through `@fontsource/kanit` and `next/font/local`, so production builds do not fetch Google Fonts.
+Legacy components outside the active pages have existing ESLint findings. The redesigned pages and shared components pass ESLint.
 
-## Updating content
+## Content and structure
 
-- `src/data/portfolio.ts` contains the profile, experience, education, skills, services, featured AI work, and chatbot knowledge base.
-- `src/components/AIProjectCards.tsx` displays the same featured AI work on the home and projects pages.
-- `src/app/projects/page.tsx` retains the broader software project catalogue.
-- `public/Muazam_Ali_Resume.pdf` is the downloadable CV. Keep the repository-root copy in sync.
+- `src/app/page.tsx`: introduction, selected work, AI experience, about/education, and contact.
+- `src/app/projects/page.tsx`: selected AI work and a curated repository list.
+- `src/components/PortfolioShell.tsx`: shared navigation and footer.
+- `src/components/SelectedWork.tsx`: shared project cards with conceptual workflow diagrams.
+- `src/app/globals.css`: responsive styles, focus states, and reduced-motion support.
+- `src/data/portfolio.ts`: source profile and project information.
+- `public/Muazam_Ali_Resume.pdf`: downloadable CV, synchronized with the repository-root copy.
 
-The latest profile update uses the supplied AI/ML CV and preserves earlier portfolio experience and projects. BS dates are intentionally omitted at the owner's request because the source dates conflict; the semester and CGPA follow the CV. The downloadable CV is the supplied original, unchanged.
+The design does not load the old video, particles, preloader, sticky card animations, chatbot popup, services catalogue, or certificate gallery. Contact uses direct email and profile links.
 
-Pushes to the repository's `master` branch are intended to trigger its connected Vercel deployment. Manage API credentials in Vercel environment settings; do not commit secrets.
+Profile content uses the supplied AI/ML CV and earlier portfolio information. BS dates remain omitted at the owner's request; the downloadable CV is the supplied original, unchanged. Earlier details remain available in the source data and Git history.
+
+Pushes to `master` trigger the connected Vercel deployment. Keep service credentials in Vercel environment settings, never in Git.
