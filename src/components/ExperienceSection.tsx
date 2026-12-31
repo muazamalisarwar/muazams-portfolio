@@ -30,8 +30,8 @@ const ExperienceCard = ({ exp, index, total }: ExperienceCardProps) => {
       className="stack-card relative md:sticky md:top-32 w-full h-auto md:h-[80vh] mb-8 md:mb-0"
       style={{ top: stacked ? `${88 + Math.min(index, 3) * 16}px` : undefined }}
     >
-      <motion.article data-lenis-prevent
-        style={stacked ? { scale } : {}}
+      <motion.article
+        style={{ scale }}
         className="glass-card origin-top mx-auto max-w-5xl w-full h-full md:overflow-y-auto scrollbar-thin scrollbar-thumb-white/10 flex flex-col md:flex-row items-start gap-6 sm:gap-10 md:gap-14 p-6 sm:p-10 md:p-12 rounded-[32px] sm:rounded-[40px] bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)]"
       >
         <div className="md:w-1/3 shrink-0 flex flex-col gap-2">

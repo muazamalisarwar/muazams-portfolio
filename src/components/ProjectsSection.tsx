@@ -43,7 +43,7 @@ const ProjectCard = ({ project, index, total }: ProjectCardProps) => {
       style={{ top: stacked ? `${88 + Math.min(index, 3) * 16}px` : undefined }}
     >
       <motion.article
-        style={stacked ? { scale } : {}}
+        style={{ scale }}
         className="glass-card origin-top mx-auto h-full w-full flex flex-col gap-4 sm:gap-6 md:gap-8 rounded-[32px] sm:rounded-[40px] md:rounded-[50px] bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] p-4 sm:p-6 md:p-8"
       >
         {/* Top row: number + meta + button */}

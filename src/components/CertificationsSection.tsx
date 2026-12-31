@@ -33,7 +33,7 @@ const CertificationCard = ({ cert, index, total, onView }: CertificationCardProp
       style={{ top: stacked ? `${88 + Math.min(index, 3) * 16}px` : undefined }}
     >
       <motion.article
-        style={stacked ? { scale } : {}}
+        style={{ scale }}
         className="glass-card origin-top mx-auto max-w-5xl w-full flex flex-col sm:flex-row items-center sm:items-start sm:justify-between gap-5 sm:gap-8 p-6 sm:p-8 md:p-10 rounded-[32px] sm:rounded-[40px] bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)]"
       >
         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-8 w-full sm:w-auto text-center sm:text-left">
