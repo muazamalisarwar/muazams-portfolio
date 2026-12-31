@@ -35,6 +35,7 @@ const ExperienceCard = ({ exp, index, total }: ExperienceCardProps) => {
         className="glass-card origin-top mx-auto max-w-5xl w-full h-full md:overflow-y-auto scrollbar-thin scrollbar-thumb-white/10 flex flex-col md:flex-row items-start gap-6 sm:gap-10 md:gap-14 p-6 sm:p-10 md:p-12 rounded-[32px] sm:rounded-[40px] bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)]"
       >
         <div className="md:w-1/3 shrink-0 flex flex-col gap-2">
+          <span className="company-monogram mb-5" aria-hidden="true">{exp.company === 'NETSOL Technologies' ? 'N' : 'E'}</span>
           <h3
             className="font-medium uppercase text-[#D7E2EA] leading-tight"
             style={{ fontSize: 'clamp(1.2rem, 2vw, 1.8rem)' }}
@@ -102,6 +103,7 @@ const ExperienceSection = () => {
             total={PORTFOLIO_DATA.experience.length}
           />
         ))}
+        <div aria-hidden="true" className="hidden md:block h-48" />
       </div>
     </section>
   );

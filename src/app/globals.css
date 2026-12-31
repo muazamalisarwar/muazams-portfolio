@@ -12,7 +12,7 @@
 
 html,
 body {
-  background: #0c0c0c;
+  background: #080d16;
   font-family: "Kanit", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -54,7 +54,7 @@ img {
 
 /* Refine the existing cinematic identity: deeper glass, clearer edges, calmer movement. */
 :root {
-  --accent-blue: #8ccaff;
+  --accent-blue: #8be4db;
   --accent-violet: #b49aef;
 }
 html {
@@ -74,10 +74,10 @@ textarea:focus-visible {
 .glass-card {
   background: linear-gradient(
     135deg,
-    rgba(32, 35, 46, 0.94),
-    rgba(14, 15, 22, 0.96)
+    rgba(24, 41, 55, 0.98),
+    rgba(12, 18, 32, 0.98)
   );
-  border: 1px solid rgba(183, 193, 222, 0.16);
+  border: 1px solid rgba(145, 204, 218, 0.22);
   box-shadow:
     0 18px 60px -24px rgba(0, 0, 0, 0.8),
     inset 0 1px 0 rgba(255, 255, 255, 0.065);
@@ -87,10 +87,11 @@ textarea:focus-visible {
     box-shadow 0.3s ease;
 }
 .glass-card:hover {
-  border-color: rgba(170, 158, 220, 0.38);
+  border-color: rgba(139, 228, 219, 0.48);
   box-shadow:
     0 22px 65px -24px rgba(0, 0, 0, 0.9),
-    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 36px -20px rgba(113, 221, 208, 0.3);
 }
 .ai-project-card {
   position: relative;
@@ -263,4 +264,77 @@ section[id] > div > h2 {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Colour and surface refinements preserve the original sticky card geometry. */
+.ambient-background {
+  background:
+    radial-gradient(ellipse at 8% 20%, #173d4b70, transparent 52%),
+    radial-gradient(ellipse at 95% 70%, #34275360, transparent 50%),
+    #080d16;
+}
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 48px;
+  border: 1px solid #9be6df45;
+  border-radius: 15px 15px 15px 4px;
+  background: #0c1a24a6;
+  color: #effbf9;
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -2px;
+  backdrop-filter: blur(16px);
+}
+.brand-mark span { color: #8be4db; }
+.hero-eyebrow {
+  display: inline-block;
+  padding: 8px 14px;
+  border-left: 2px solid #8be4db;
+  background: linear-gradient(90deg, #8be4db18, transparent);
+  color: #c4eeea;
+}
+.tech-logo { flex-shrink: 0; filter: invert(93%) sepia(13%) saturate(702%) hue-rotate(112deg); }
+.skill-chip { background: #8be4db08; }
+.skill-chip:hover { background: #8be4db14; border-color: #8be4db60; }
+.project-emblem, .company-monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: 19px;
+  border: 1px solid #8be4db40;
+  background: linear-gradient(140deg, #8be4db20, #8be4db05);
+  color: #9bece1;
+  box-shadow: inset 0 1px 0 #ffffff15;
+}
+.company-monogram { font-size: 30px; font-weight: 600; }
+.ai-project-card:nth-child(even) .project-emblem {
+  color: #ccbcfa;
+  border-color: #b49aef40;
+  background: linear-gradient(140deg, #b49aef25, #b49aef05);
+}
+.stack-card:nth-child(even) > .glass-card {
+  background: linear-gradient(135deg, #24263cfa, #101924fa);
+}
+#services .glass-card > div:first-child {
+  color: #93ded5;
+  opacity: .8;
+  letter-spacing: -.07em;
+}
+#experience h4 { color: #b4e7e1; }
+#experience li > span:first-child { color: #8be4db; }
+#education, #certifications {
+  background: radial-gradient(ellipse at 85% 40%, #7364b00d, transparent 60%);
+}
+#contact {
+  background: radial-gradient(ellipse at 50% 100%, #378a8b22, transparent 65%);
+}
+.scroll-progress { background: linear-gradient(90deg, #8be4db, #9ebeff, #b49aef); }
+@media (max-width: 639px) {
+  .brand-mark { width: 42px; height: 40px; font-size: 20px; }
 }

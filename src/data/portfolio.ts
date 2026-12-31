@@ -45,32 +45,6 @@ export const PORTFOLIO_DATA = {
         'Explored Agentic AI, NLP, Computer Vision, and AI workflow automation.',
       ],
     },
-    {
-      company: 'Askari Colony Management (ACM)',
-      role: 'Software Development Intern — ERP',
-      duration: '09/2024 – 11/2024',
-      location: 'Lahore (Askari 10)',
-      points: [
-        'Assisted in deploying an ERP complaint management system across 10+ residential offices, reducing manual request routing.',
-        'Improved UI components and form workflows, contributing to an estimated 20% reduction in complaint handling response time.',
-        'Collaborated with stakeholders to gather business requirements and validate ERP module integration.',
-        'Executed debugging, system testing, and issue resolution cycles; resolved 15+ functional defects prior to go-live.',
-        'Supported process automation initiatives to digitalize maintenance request handling, reducing paper-based coordination.'
-      ]
-    },
-    {
-      company: 'Minhaj University Lahore',
-      role: 'CMS Development Intern — Backend',
-      duration: '03/2025 – 05/2025',
-      location: 'Lahore',
-      points: [
-        'Developed and automated 3+ backend modules for the university CMS, reducing manual workload by ~30%.',
-        'Designed and implemented SQL-based database operations, improving data retrieval speed.',
-        'Applied OOP principles and REST API design patterns to improve maintainability.',
-        'Collaborated in a cross-functional Agile team to test, debug, and deploy new features.',
-        'Performed system performance analysis and code optimization, resolving bottlenecks.'
-      ]
-    }
   ],
   education: [
     {

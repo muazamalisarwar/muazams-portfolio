@@ -5,6 +5,7 @@ import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import FadeIn from './FadeIn';
 import ContactButton from './ContactButton';
+import TechLogo from './TechLogo';
 import AnimatedText from './AnimatedText';
 import { PORTFOLIO_DATA } from '@/data/portfolio';
 
@@ -139,9 +140,9 @@ const AboutSection = () => {
                               {group.items.map((item) => (
                                 <span
                                   key={item}
-                                  className="rounded-full border border-[#D7E2EA]/15 bg-[#D7E2EA]/[0.03] px-3 py-1 text-sm text-[#D7E2EA]/80 hover:border-[#D7E2EA]/40 hover:text-[#D7E2EA] transition-colors"
+                                  className="skill-chip inline-flex items-center gap-2 rounded-full border border-[#D7E2EA]/15 bg-[#D7E2EA]/[0.03] px-3 py-1 text-sm text-[#D7E2EA]/80 hover:border-[#D7E2EA]/40 hover:text-[#D7E2EA] transition-colors"
                                 >
-                                  {item}
+                                  <TechLogo name={item} />{item}
                                 </span>
                               ))}
                             </div>

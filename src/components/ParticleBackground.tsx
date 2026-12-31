@@ -175,7 +175,7 @@ const ParticleBackground = () => {
     <>
       <div 
         ref={mountRef} 
-        className="fixed inset-0 z-0 pointer-events-none bg-[#08080A]"
+        className="ambient-background fixed inset-0 z-0 pointer-events-none"
       />
       {/* Subtle overlay blur to enhance glowing aesthetic and modern look */}
       <div className="fixed inset-0 z-0 pointer-events-none bg-gradient-to-b from-transparent to-[#08080A]/80" />

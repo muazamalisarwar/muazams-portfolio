@@ -182,6 +182,7 @@ const HeroSection = () => {
         {/* Top bar */}
         <FadeIn delay={0} y={-20} className="relative">
           <div className="flex flex-wrap items-center justify-between gap-4 px-4 sm:px-6 md:px-10 pt-4 sm:pt-6 md:pt-8">
+            <a href="#top" aria-label="Muazam Ali home" className="brand-mark">MA<span aria-hidden="true">.</span></a>
             <ul className="flex flex-wrap items-center gap-4 sm:gap-8 md:gap-12">
               {NAV_LINKS.map((link) => (
                 <li key={link.label}>
@@ -222,7 +223,7 @@ const HeroSection = () => {
           <div className="w-full max-w-7xl px-6 md:px-10">
             <FadeIn delay={0.3} y={20}>
               <p className="mb-4 text-[10px] sm:text-xs font-medium uppercase tracking-[0.35em] text-white/60">
-                Portfolio · 2026
+                <span className="hero-eyebrow">Portfolio · 2026</span>
               </p>
             </FadeIn>
 
