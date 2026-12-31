@@ -10,18 +10,6 @@ interface PreloaderProps {
 export default function Preloader({ isLoading }: PreloaderProps) {
   const text = "Welcome to Muazam Ali's Portfolio";
 
-  // Prevent scrolling while preloader is active
-  useEffect(() => {
-    if (isLoading) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [isLoading]);
-
   return (
     <AnimatePresence>
       {isLoading && (
