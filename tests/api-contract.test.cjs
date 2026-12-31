@@ -24,6 +24,7 @@ function route(file, { env = {}, generateText, send } = {}) {
     console,
     require(id) {
       if (id === "@ai-sdk/google") return { google: (model) => ({ model }) };
+      if (id === "@ai-sdk/groq") return { groq: (model) => ({ model, provider: "groq" }) };
       if (id === "ai") return { ...ai, generateText };
       if (id === "@/data/portfolio")
         return { PORTFOLIO_DATA: { name: "Muazam Ali", skills: ["Python"] } };
@@ -90,6 +91,28 @@ test("chat converts UI messages and returns readable SDK text events", async () 
   assert.match(text, /text-delta/);
   assert.match(text, /Muazam works with Python/);
   assert.match(text, /finish/);
+});
+test("chat prefers Groq when both provider keys are configured", async () => {
+  const response = await route(chatFile, {
+    env: { GROQ_API_KEY: "unit-test", GOOGLE_GENERATIVE_AI_API_KEY: "legacy-test" },
+    generateText: async (options) => {
+      assert.equal(options.model.provider, "groq");
+      assert.equal(options.model.model, "llama-3.3-70b-versatile");
+      return { text: "Muazam builds AI applications." };
+    },
+  })(request(question));
+  assert.equal(response.status, 200);
+  assert.match(await response.text(), /Muazam builds AI applications/);
+});
+test("chat respects the Groq model override", async () => {
+  const response = await route(chatFile, {
+    env: { GROQ_API_KEY: "unit-test", GROQ_MODEL: "configured-groq-model" },
+    generateText: async (options) => {
+      assert.equal(options.model.model, "configured-groq-model");
+      return { text: "Muazam works with Python." };
+    },
+  })(request(question));
+  assert.equal(response.status, 200);
 });
 test("chat returns 503 when the provider returns no text", async () => {
   const response = await route(chatFile, {

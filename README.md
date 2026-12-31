@@ -36,7 +36,9 @@ The original video, dark palette, particles, sections, and stacked cards are pre
 
 ## API configuration and checks
 
-- `GOOGLE_GENERATIVE_AI_API_KEY`: required for AI responses.
+- `GROQ_API_KEY`: preferred server-side key for AI responses. Set it in Vercel's Production and Preview environment settings, then redeploy. Never use a `NEXT_PUBLIC_` prefix or commit the key.
+- `GROQ_MODEL`: optional model override; defaults to `llama-3.3-70b-versatile`.
+- `GOOGLE_GENERATIVE_AI_API_KEY`: legacy provider, used only when `GROQ_API_KEY` is absent so the existing deployment keeps working during migration.
 - `GOOGLE_AI_MODEL`: optional model override; defaults to `gemini-flash-latest`.
 - `RESEND_API_KEY`: required for contact delivery.
 - `CONTACT_FROM_EMAIL`: optional verified Resend sender; defaults to the existing onboarding sender.
