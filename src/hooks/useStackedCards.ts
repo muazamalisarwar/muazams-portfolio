@@ -1,7 +1,7 @@
 "use client";
 import { useSyncExternalStore } from "react";
 const query =
-  "(min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference)";
+  "(min-width: 768px) and (prefers-reduced-motion: no-preference)";
 const subscribe = (notify: () => void) => {
   const media = window.matchMedia(query);
   media.addEventListener("change", notify);

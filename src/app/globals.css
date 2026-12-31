@@ -223,8 +223,7 @@ section[id] > div > h2 {
   margin-right: 10px;
   background: #ffffff05;
 }
-@media (max-width: 1023px),
-  (max-height: 759px),
+@media (max-width: 767px),
   (prefers-reduced-motion: reduce) {
   .stack-card {
     position: relative !important;
