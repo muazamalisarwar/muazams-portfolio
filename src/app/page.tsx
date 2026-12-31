@@ -9,7 +9,7 @@ import ContactSection from '@/components/ContactSection';
 
 export default function Home() {
   return (
-    <main
+    <main id="top"
       className="relative w-full bg-transparent"
       style={{ overflowX: 'clip' }}
     >

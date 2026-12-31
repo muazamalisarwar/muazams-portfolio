@@ -1,5 +1,6 @@
 'use client';
-import { useRef, useState, useEffect } from 'react';
+import { useRef } from 'react';
+import { useStackedCards } from '@/hooks/useStackedCards';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import FadeIn from './FadeIn';
 import { PORTFOLIO_DATA } from '@/data/portfolio';
@@ -18,26 +19,20 @@ const ServiceCard = ({ service, index, total }: ServiceCardProps) => {
     offset: ['start end', 'start start'],
   });
 
-  const targetScale = 1 - (total - 1 - index) * 0.03;
+  const targetScale = Math.max(0.9, 1 - (total - 1 - index) * 0.015);
   const scale = useTransform(scrollYProgress, [0, 1], [1, targetScale]);
 
-  const [isMobile, setIsMobile] = useState(false);
-  useEffect(() => {
-    setIsMobile(window.innerWidth < 768);
-    const handleResize = () => setIsMobile(window.innerWidth < 768);
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+  const stacked = useStackedCards();
 
   return (
     <div
       ref={cardRef}
-      className="relative md:sticky md:top-32 w-full h-auto md:h-[60vh] mb-8 md:mb-0"
-      style={{ top: !isMobile ? `${96 + index * 28}px` : undefined }}
+      className="stack-card relative md:sticky md:top-32 w-full h-auto md:h-[60vh] mb-8 md:mb-0"
+      style={{ top: stacked ? `${88 + Math.min(index, 3) * 16}px` : undefined }}
     >
       <motion.article
-        style={!isMobile ? { scale } : {}}
-        className="origin-top mx-auto max-w-5xl w-full flex flex-col sm:flex-row items-start gap-4 sm:gap-10 md:gap-14 p-6 sm:p-10 md:p-12 rounded-[32px] sm:rounded-[40px] bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)]"
+        style={stacked ? { scale } : {}}
+        className="glass-card origin-top mx-auto max-w-5xl w-full flex flex-col sm:flex-row items-start gap-4 sm:gap-10 md:gap-14 p-6 sm:p-10 md:p-12 rounded-[32px] sm:rounded-[40px] bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)]"
       >
         <div
           className="shrink-0 font-black text-[#D7E2EA]/80 leading-none"
@@ -79,7 +74,7 @@ const ServicesSection = () => {
       <FadeIn y={80}>
         <h2
           className="text-center font-black uppercase text-[#D7E2EA] mb-16 sm:mb-20 md:mb-28 leading-none"
-          style={{ fontSize: 'clamp(2.5rem, 10vw, 130px)' }}
+          style={{ fontSize: 'clamp(2.5rem, 10vw, 108px)' }}
         >
           Services
         </h2>

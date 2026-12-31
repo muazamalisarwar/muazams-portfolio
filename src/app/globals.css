@@ -13,7 +13,7 @@
 html,
 body {
   background: #0c0c0c;
-  font-family: 'Kanit', sans-serif;
+  font-family: "Kanit", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -50,4 +50,218 @@ body {
 img {
   -webkit-user-drag: none;
   user-select: none;
+}
+
+/* Refine the existing cinematic identity: deeper glass, clearer edges, calmer movement. */
+:root {
+  --accent-blue: #8ccaff;
+  --accent-violet: #b49aef;
+}
+html {
+  scroll-padding-top: 32px;
+}
+::selection {
+  background: #8c70b8;
+  color: white;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 5px;
+}
+.glass-card {
+  background: linear-gradient(
+    135deg,
+    rgba(32, 35, 46, 0.94),
+    rgba(14, 15, 22, 0.96)
+  );
+  border: 1px solid rgba(183, 193, 222, 0.16);
+  box-shadow:
+    0 18px 60px -24px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.065);
+  backdrop-filter: blur(18px);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.glass-card:hover {
+  border-color: rgba(170, 158, 220, 0.38);
+  box-shadow:
+    0 22px 65px -24px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+.ai-project-card {
+  position: relative;
+  overflow: hidden;
+}
+.ai-project-card::before {
+  content: "";
+  height: 2px;
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #8bbcf2,
+    #b598e4,
+    transparent
+  );
+}
+.project-image {
+  transition:
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s;
+}
+@media (hover: hover) {
+  .glass-card:hover .project-image {
+    transform: scale(1.035);
+    opacity: 1;
+  }
+}
+#about {
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    rgba(107, 81, 151, 0.08),
+    transparent 65%
+  );
+}
+section[id] > div > h2 {
+  text-wrap: balance;
+}
+#experience h2,
+#education h2,
+#services h2,
+#certifications h2 {
+  letter-spacing: -0.04em;
+}
+.hero-heading {
+  background-image: linear-gradient(150deg, #e5edf7 10%, #aab8d0 50%, #9483af);
+}
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, #61bafb, #b072ff);
+  z-index: 100;
+  transform-origin: left;
+  pointer-events: none;
+}
+.back-to-top {
+  position: fixed;
+  left: 22px;
+  bottom: 26px;
+  z-index: 45;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(18, 19, 28, 0.9);
+  border: 1px solid #ffffff25;
+  backdrop-filter: blur(12px);
+  color: #d7e2ea;
+  transition: border-color 0.2s;
+}
+.back-to-top:hover {
+  border-color: #b49aef;
+}
+.chat-icon {
+  padding: 8px;
+  color: #d7e2ea99;
+  border-radius: 10px;
+}
+.chat-icon:hover {
+  background: #ffffff10;
+  color: white;
+}
+.chat-icon:disabled {
+  opacity: 0.4;
+}
+.chat-send {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  color: #101017;
+  background: linear-gradient(135deg, #9acfff, #b99be9);
+}
+.chat-send:disabled {
+  opacity: 0.35;
+}
+.chat-message {
+  padding: 14px 16px;
+  border-radius: 17px;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  border: 1px solid #ffffff0e;
+}
+.chat-message p + p {
+  margin-top: 10px;
+}
+.chat-message ul,
+.chat-message ol {
+  padding-left: 20px;
+  list-style: revert;
+}
+.chat-message a {
+  color: #a5cbff;
+  text-decoration: underline;
+}
+.chat-user {
+  margin-left: 24px;
+  background: #a187dc12;
+  border-color: #b49aef25;
+}
+.chat-assistant {
+  margin-right: 10px;
+  background: #ffffff05;
+}
+@media (max-width: 1023px),
+  (max-height: 759px),
+  (prefers-reduced-motion: reduce) {
+  .stack-card {
+    position: relative !important;
+    top: auto !important;
+    height: auto !important;
+    margin-bottom: 24px !important;
+  }
+  .stack-card > article {
+    height: auto !important;
+    overflow: visible !important;
+  }
+}
+@media (max-width: 767px) {
+  .glass-card {
+    border-radius: 24px;
+  }
+  #projects .project-image {
+    min-height: 180px;
+    max-height: 300px;
+  }
+  #contact form {
+    padding: 24px;
+  }
+  #contact a span.truncate {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

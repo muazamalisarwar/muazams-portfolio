@@ -1,5 +1,6 @@
 'use client';
-import { useRef, useState, useEffect } from 'react';
+import { useRef } from 'react';
+import { useStackedCards } from '@/hooks/useStackedCards';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import FadeIn from './FadeIn';
 import LiveProjectButton from './LiveProjectButton';
@@ -20,10 +21,9 @@ interface ProjectCardProps {
   project: ProjectData;
   index: number;
   total: number;
-  containerRef: React.RefObject<HTMLDivElement | null>;
 }
 
-const ProjectCard = ({ project, index, total, containerRef }: ProjectCardProps) => {
+const ProjectCard = ({ project, index, total }: ProjectCardProps) => {
   const cardRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -31,26 +31,20 @@ const ProjectCard = ({ project, index, total, containerRef }: ProjectCardProps) 
     offset: ['start end', 'start start'],
   });
 
-  const targetScale = 1 - (total - 1 - index) * 0.03;
+  const targetScale = Math.max(0.9, 1 - (total - 1 - index) * 0.015);
   const scale = useTransform(scrollYProgress, [0, 1], [1, targetScale]);
 
-  const [isMobile, setIsMobile] = useState(false);
-  useEffect(() => {
-    setIsMobile(window.innerWidth < 768);
-    const handleResize = () => setIsMobile(window.innerWidth < 768);
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+  const stacked = useStackedCards();
 
   return (
     <div
       ref={cardRef}
-      className="relative md:sticky md:top-32 h-auto md:h-[85vh] w-full mb-12 md:mb-0"
-      style={{ top: !isMobile ? `${96 + index * 28}px` : undefined }}
+      className="stack-card relative md:sticky md:top-32 h-auto md:h-[85vh] w-full mb-12 md:mb-0"
+      style={{ top: stacked ? `${88 + Math.min(index, 3) * 16}px` : undefined }}
     >
       <motion.article
-        style={!isMobile ? { scale } : {}}
-        className="origin-top mx-auto h-full w-full flex flex-col gap-4 sm:gap-6 md:gap-8 rounded-[32px] sm:rounded-[40px] md:rounded-[50px] bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] p-4 sm:p-6 md:p-8"
+        style={stacked ? { scale } : {}}
+        className="glass-card origin-top mx-auto h-full w-full flex flex-col gap-4 sm:gap-6 md:gap-8 rounded-[32px] sm:rounded-[40px] md:rounded-[50px] bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] p-4 sm:p-6 md:p-8"
       >
         {/* Top row: number + meta + button */}
         <div className="flex flex-col sm:flex-row items-start sm:justify-between gap-4 sm:gap-6">
@@ -79,7 +73,7 @@ const ProjectCard = ({ project, index, total, containerRef }: ProjectCardProps) 
           </div>
 
           <div className="shrink-0 self-start sm:self-auto pt-1 sm:pt-2 md:pt-3 w-full sm:w-auto">
-            <LiveProjectButton href={project.liveUrl} className="w-full sm:w-auto" />
+            <LiveProjectButton label="View source" href={project.liveUrl} className="w-full sm:w-auto" />
           </div>
         </div>
 
@@ -89,12 +83,12 @@ const ProjectCard = ({ project, index, total, containerRef }: ProjectCardProps) 
           <div className="flex flex-col gap-3 sm:gap-4 md:gap-5 min-h-0">
             <div
               className="overflow-hidden rounded-[40px] sm:rounded-[50px] md:rounded-[60px] bg-white/5"
-              style={{ height: 'clamp(130px, 16vw, 230px)' }}
+              style={{ height: 'clamp(108px, 16vw, 230px)' }}
             >
               <img
                 src={project.col1Image1}
                 alt={`${project.name} preview 1`}
-                className="h-full w-full object-cover opacity-60 mix-blend-overlay"
+                className="project-image h-full w-full object-cover opacity-90"
                 loading="lazy"
                 draggable={false}
               />
@@ -106,7 +100,7 @@ const ProjectCard = ({ project, index, total, containerRef }: ProjectCardProps) 
               <img
                 src={project.col1Image2}
                 alt={`${project.name} preview 2`}
-                className="h-full w-full object-cover opacity-60 mix-blend-overlay"
+                className="project-image h-full w-full object-cover opacity-90"
                 loading="lazy"
                 draggable={false}
               />
@@ -118,7 +112,7 @@ const ProjectCard = ({ project, index, total, containerRef }: ProjectCardProps) 
             <img
               src={project.col2Image}
               alt={`${project.name} preview 3`}
-              className="h-full w-full object-cover opacity-60 mix-blend-overlay"
+              className="project-image h-full w-full object-cover opacity-90"
               loading="lazy"
               draggable={false}
             />
@@ -140,7 +134,7 @@ const ProjectsSection = () => {
       <FadeIn y={80}>
         <h2
           className="hero-heading text-center font-black uppercase tracking-tight leading-none mb-16 sm:mb-20 md:mb-28"
-          style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}
+          style={{ fontSize: 'clamp(3rem, 12vw, 124px)' }}
         >
           Projects
         </h2>
@@ -154,7 +148,6 @@ const ProjectsSection = () => {
             project={project}
             index={i}
             total={PORTFOLIO_DATA.projects.length}
-            containerRef={containerRef}
           />
         ))}
       </div>

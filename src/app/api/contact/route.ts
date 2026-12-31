@@ -1,50 +1,64 @@
-import { NextResponse } from 'next/server';
-import { Resend } from 'resend';
+import { NextResponse } from "next/server";
+import { Resend } from "resend";
 
 export async function POST(req: Request) {
+  let body;
   try {
-    const apiKey = process.env.RESEND_API_KEY;
-    
-    if (!apiKey) {
-      return NextResponse.json(
-        { error: 'Server Configuration Error: Missing RESEND_API_KEY' },
-        { status: 500 }
-      );
-    }
-
-    const resend = new Resend(apiKey);
-    const { name, email, message } = await req.json();
-
-    if (!name || !email || !message) {
-      return NextResponse.json(
-        { error: 'Missing required fields' },
-        { status: 400 }
-      );
-    }
-
-    const { data, error } = await resend.emails.send({
-      from: 'Contact Form <onboarding@resend.dev>',
-      to: 'muazamalisarwarofficial@gmail.com',
-      subject: `New Message from ${name} on Portfolio`,
-      replyTo: email,
-      html: `
-        <h2>New Message from Portfolio Contact Form</h2>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Message:</strong></p>
-        <p>${message.replace(/\n/g, '<br>')}</p>
-      `,
-    });
-
-    if (error) {
-      return NextResponse.json({ error: error.message }, { status: 400 });
-    }
-
-    return NextResponse.json({ success: true, data });
-  } catch (error: any) {
+    body = await req.json();
+  } catch {
     return NextResponse.json(
-      { error: error.message || 'Failed to send email due to an unknown server error.' },
-      { status: 500 }
+      { error: "Please check your message and try again." },
+      { status: 400 },
+    );
+  }
+  const { name, email, message } = body || {};
+  if (
+    typeof name !== "string" ||
+    typeof email !== "string" ||
+    typeof message !== "string" ||
+    !name.trim() ||
+    !message.trim() ||
+    name.length > 100 ||
+    email.length > 254 ||
+    message.length > 5000 ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+  ) {
+    return NextResponse.json(
+      {
+        error:
+          "Please enter your name, a valid email, and a message of up to 5,000 characters.",
+      },
+      { status: 400 },
+    );
+  }
+  if (!process.env.RESEND_API_KEY)
+    return NextResponse.json(
+      {
+        error:
+          "The contact form is temporarily unavailable. Please email muazamalisarwarofficial@gmail.com directly.",
+      },
+      { status: 503 },
+    );
+  try {
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    const { error } = await resend.emails.send({
+      from:
+        process.env.CONTACT_FROM_EMAIL ||
+        "Contact Form <onboarding@resend.dev>",
+      to: "muazamalisarwarofficial@gmail.com",
+      subject: `Portfolio message from ${name.trim().replace(/[\r\n]/g, " ")}`,
+      replyTo: email.trim(),
+      text: `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`,
+    });
+    if (error) throw new Error("Email provider unavailable");
+    return NextResponse.json({ success: true });
+  } catch {
+    return NextResponse.json(
+      {
+        error:
+          "Your message could not be sent. Please try again or email Muazam directly.",
+      },
+      { status: 502 },
     );
   }
 }

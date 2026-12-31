@@ -4,7 +4,7 @@ export default function AIProjectCards() {
   return (
     <div className="mx-auto mb-20 grid max-w-7xl gap-6 md:grid-cols-2">
       {PORTFOLIO_DATA.aiProjects.map((project) => (
-        <article key={project.name} className="flex flex-col rounded-[32px] border border-white/10 bg-white/5 p-6 sm:p-10">
+        <article key={project.name} className="glass-card ai-project-card flex flex-col rounded-[32px] border border-white/10 bg-white/5 p-6 sm:p-10">
           <p className="mb-4 text-xs uppercase tracking-widest text-[#61bafb]">{project.context}</p>
           <h3 className="mb-5 text-3xl font-medium text-[#D7E2EA]">{project.name}</h3>
           <p className="mb-6 leading-relaxed text-[#D7E2EA]/75">{project.description}</p>

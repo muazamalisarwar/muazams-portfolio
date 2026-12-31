@@ -1,235 +1,294 @@
-'use client';
-import { useState, useRef, useEffect } from 'react';
-import { useChat } from '@ai-sdk/react';
-import { MessageCircle, X, Send, User, Bot, Loader2 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
-import ReactMarkdown from 'react-markdown';
+"use client";
+import { useState, useRef, useEffect } from "react";
+import { useChat } from "@ai-sdk/react";
+import {
+  MessageCircle,
+  X,
+  Send,
+  Bot,
+  Loader2,
+  RotateCcw,
+  Square,
+  ArrowUpRight,
+} from "lucide-react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import ReactMarkdown from "react-markdown";
 
-const PREDEFINED_QUESTIONS = [
+const questions = [
   "What are Muazam's core skills?",
-  "Tell me about Muazam Ali's experience",
-  "Is Muazam open to new roles?",
-  "Can you summarize his projects?"
+  "Tell me about Magic Fill",
+  "Summarize Muazam's experience",
+  "How can I contact Muazam?",
 ];
 
 export default function AIChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
-  const [input, setInput] = useState('');
-  const { messages, status, sendMessage, error } = useChat();
-  const isLoading = status === 'submitted' || status === 'streaming';
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setInput(e.target.value);
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!input.trim() || isLoading) return;
-    if (sendMessage) sendMessage({ text: input });
-    setInput('');
-  };
-
-  const handleChipClick = (text: string) => {
-    if (isLoading) return;
-    if (sendMessage) sendMessage({ text });
-  };
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const [input, setInput] = useState("");
+  const {
+    messages,
+    status,
+    sendMessage,
+    error,
+    regenerate,
+    clearError,
+    setMessages,
+    stop,
+  } = useChat();
+  const busy = status === "submitted" || status === "streaming";
+  const reduced = useReducedMotion();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    if (messagesEndRef.current) {
-      messagesEndRef.current.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, [messages]);
+    const list = listRef.current;
+    if (list) list.scrollTop = list.scrollHeight;
+  }, [messages, status, error]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    inputRef.current?.focus();
+    const toggle = toggleRef.current;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsOpen(false);
+      if (event.key !== "Tab") return;
+      const nodes = dialogRef.current?.querySelectorAll<HTMLElement>(
+        "button:not([disabled]), input, a[href]",
+      );
+      if (!nodes?.length) return;
+      const first = nodes[0],
+        last = nodes[nodes.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      toggle?.focus();
+    };
+  }, [isOpen]);
+
+  const send = (text: string) => {
+    if (!text.trim() || busy) return;
+    clearError();
+    void sendMessage({ text: text.trim() });
+    setInput("");
+  };
 
   return (
     <>
       <AnimatePresence>
         {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-            className="fixed inset-0 z-50 sm:inset-auto sm:bottom-24 sm:right-6 sm:w-[400px] sm:h-[600px] flex flex-col bg-[#030303]/80 backdrop-blur-3xl border border-white/10 shadow-[0_20px_60px_-15px_rgba(176,114,255,0.4)] overflow-hidden sm:rounded-3xl"
-          >
-            {/* Subtle background glow */}
-            <div className="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden">
-              <div className="absolute -top-[20%] -left-[20%] w-[60%] h-[60%] rounded-full bg-[#61bafb] opacity-[0.03] blur-[80px]"></div>
-              <div className="absolute -bottom-[20%] -right-[20%] w-[60%] h-[60%] rounded-full bg-[#b072ff] opacity-[0.03] blur-[80px]"></div>
-            </div>
-            {/* Header */}
-            <div className="relative z-10 flex items-center justify-between p-4 border-b border-white/5 bg-gradient-to-b from-white/[0.05] to-transparent">
-              <div className="flex items-center gap-3">
-                <div className="relative flex items-center justify-center w-9 h-9 rounded-full bg-gradient-to-tr from-[#61bafb] to-[#b072ff] shadow-[0_0_15px_rgba(176,114,255,0.5)]">
-                  <Bot size={18} className="text-white relative z-10" />
-                  <div className="absolute inset-0 rounded-full bg-white/20 animate-pulse"></div>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-white tracking-wide text-sm">Portfolio Assistant</h3>
-                  <div className="flex items-center gap-1.5 mt-0.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span>
-                    <p className="text-[11px] text-[#D7E2EA]/60 uppercase tracking-wider font-medium">Online</p>
-                  </div>
-                </div>
-              </div>
-              <button
-                onClick={() => setIsOpen(false)}
-                className="p-2 rounded-full hover:bg-white/10 text-white/50 hover:text-white transition-all active:scale-95"
-              >
-                <X size={20} />
-              </button>
-            </div>
-
-            {/* Messages */}
-            <div data-lenis-prevent="true" className="flex-1 overflow-y-auto overscroll-contain p-4 flex flex-col gap-5 scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
-              {messages.length === 0 && (
-                <div className="flex flex-col h-full items-center justify-center space-y-6 mt-4">
-                  <motion.div 
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.1 }}
-                    className="flex flex-col items-center text-center space-y-3"
+          <>
+            <motion.div
+              className="fixed inset-0 z-[80] bg-black/40 backdrop-blur-sm"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsOpen(false)}
+            />
+            <motion.div
+              ref={dialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="assistant-title"
+              data-lenis-prevent
+              initial={reduced ? false : { opacity: 0, y: 18, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12 }}
+              transition={{ duration: reduced ? 0 : 0.2 }}
+              className="assistant-panel fixed bottom-4 right-4 left-4 z-[90] flex h-[min(650px,calc(100dvh-32px))] flex-col overflow-hidden rounded-[28px] border border-white/15 bg-[#101017] shadow-2xl sm:left-auto sm:bottom-24 sm:right-6 sm:w-[420px] sm:h-[min(640px,calc(100dvh-120px))]"
+            >
+              <header className="flex items-center gap-3 border-b border-white/10 bg-white/[0.03] p-5">
+                <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-[#61bafb]/30 to-[#b072ff]/30 text-[#b9b7ff]">
+                  <Bot size={23} />
+                </span>
+                <div className="flex-1">
+                  <h2
+                    id="assistant-title"
+                    className="text-sm font-medium text-white"
                   >
-                    <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-[#61bafb]/20 to-[#b072ff]/20 flex items-center justify-center p-1 border border-white/10">
-                      <div className="w-full h-full rounded-full bg-gradient-to-tr from-[#61bafb] to-[#b072ff] flex items-center justify-center shadow-[0_0_20px_rgba(176,114,255,0.5)]">
-                        <Bot size={28} className="text-white" />
-                      </div>
-                    </div>
-                    {messages.length === 0 && !error && (
-                    <div className="flex h-full items-center justify-center p-4 text-center">
-                      <p className="text-sm text-gray-400">
-                        Hi! I'm Muazam's AI assistant. Ask me about his experience, skills, or projects!
-                      </p>
-                    </div>
-                  )}
-                  </motion.div>
-                  
-                  <div className="flex flex-wrap justify-center gap-2 w-full max-w-[95%]">
-                    {PREDEFINED_QUESTIONS.map((q, i) => (
-                      <motion.button
-                        key={i}
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        transition={{ delay: 0.2 + i * 0.05 }}
-                        onClick={() => handleChipClick(q)}
-                        className="text-xs font-medium text-white/80 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#b072ff]/50 hover:shadow-[0_0_15px_rgba(176,114,255,0.2)] transition-all rounded-full px-4 py-2.5"
-                      >
-                        {q}
-                      </motion.button>
-                    ))}
-                  </div>
+                    Portfolio assistant
+                  </h2>
+                  <p className="text-xs text-white/50">
+                    Skills, projects & experience
+                  </p>
                 </div>
-              )}
-              {error && (
-                <motion.div 
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="flex items-center justify-center p-3 my-2 mx-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs text-center"
-                >
-                  {error.message || "You have exceeded your Gemini API quota limit. Please wait 1 minute and try again."}
-                </motion.div>
-              )}
-              {messages.map((m) => (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  key={m.id}
-                  className={`flex items-start gap-3 ${
-                    m.role === 'user' ? 'flex-row-reverse' : ''
-                  }`}
-                >
-                  <div className={`shrink-0 flex items-center justify-center w-7 h-7 rounded-full shadow-lg ${
-                    m.role === 'user' 
-                      ? 'bg-gradient-to-tr from-[#61bafb]/20 to-[#b072ff]/20 border border-[#b072ff]/30' 
-                      : 'bg-gradient-to-tr from-[#61bafb] to-[#b072ff]'
-                  }`}>
-                    {m.role === 'user' ? <User size={14} className="text-[#b072ff]" /> : <Bot size={14} className="text-white" />}
-                  </div>
-                  <div
-                    className={`max-w-[85%] rounded-2xl p-3.5 text-sm leading-relaxed shadow-sm ${
-                      m.role === 'user'
-                        ? 'bg-gradient-to-tr from-[#61bafb]/10 to-[#b072ff]/10 border border-[#b072ff]/20 text-white rounded-tr-sm'
-                        : 'bg-white/5 text-[#D7E2EA] border border-white/5 rounded-tl-sm backdrop-blur-md'
-                    }`}
-                  >
-                    {(() => {
-                      let text = '';
-                      const msg = m as any;
-                      if (typeof msg.content === 'string' && msg.content.trim() !== '') {
-                        text = msg.content;
-                      } else if (Array.isArray(msg.content)) {
-                        text = msg.content.filter((p: any) => p.type === 'text').map((p: any) => p.text).join('');
-                      } else if (Array.isArray(msg.parts)) {
-                        text = msg.parts.filter((p: any) => p.type === 'text').map((p: any) => p.text).join('');
-                      } else if (typeof msg.text === 'string') {
-                        text = msg.text;
-                      }
-                      
-                      const displayText = text || JSON.stringify(m);
-
-                      return m.role === 'user' ? (
-                        <span className="break-words">{displayText}</span>
-                      ) : (
-                        <div className="space-y-3 [&>p]:leading-relaxed [&>ul]:list-disc [&>ul]:pl-5 [&>ol]:list-decimal [&>ol]:pl-5 [&>h1]:font-semibold [&>h2]:font-semibold [&>h3]:font-semibold [&>h4]:font-semibold [&_strong]:font-semibold [&_strong]:text-white break-words">
-                          {text ? (
-                            <ReactMarkdown>{text}</ReactMarkdown>
-                          ) : (
-                            <span className="text-[10px] break-words">{displayText}</span>
-                          )}
-                        </div>
-                      );
-                    })()}
-                  </div>
-                </motion.div>
-              ))}
-              {isLoading && messages[messages.length - 1]?.role === 'user' && (
-                <div className="flex items-start gap-3">
-                  <div className="shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-tr from-[#61bafb] to-[#b072ff]">
-                    <Bot size={16} className="text-white" />
-                  </div>
-                  <div className="bg-white/5 border border-white/5 rounded-2xl rounded-tl-sm p-3 flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#D7E2EA]/50 animate-bounce" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#D7E2EA]/50 animate-bounce" style={{ animationDelay: '150ms' }} />
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#D7E2EA]/50 animate-bounce" style={{ animationDelay: '300ms' }} />
-                  </div>
-                </div>
-              )}
-              <div ref={messagesEndRef} />
-            </div>
-
-            {/* Input Form */}
-            <div className="relative z-10 p-4 border-t border-white/5 bg-[#030303]/50 backdrop-blur-md">
-              <form onSubmit={handleSubmit} className="flex gap-2 relative group">
-                <input
-                  type="text"
-                  value={input || ''}
-                  onChange={handleInputChange}
-                  placeholder="Ask anything..."
-                  className="flex-1 bg-white/5 border border-white/10 rounded-full px-5 py-3.5 pr-14 text-sm text-white outline-none focus:border-[#b072ff]/50 focus:bg-white/10 focus:shadow-[0_0_20px_rgba(176,114,255,0.15)] transition-all placeholder:text-white/30"
-                />
                 <button
-                  type="submit"
-                  disabled={isLoading || !(input || '').trim()}
-                  className="absolute right-1.5 top-1.5 bottom-1.5 aspect-square flex items-center justify-center rounded-full bg-gradient-to-tr from-[#61bafb] to-[#b072ff] text-white hover:shadow-[0_0_15px_rgba(176,114,255,0.5)] transition-all disabled:opacity-50 disabled:grayscale disabled:shadow-none"
+                  aria-label="Start new conversation"
+                  title="New conversation"
+                  disabled={busy}
+                  onClick={() => {
+                    setMessages([]);
+                    clearError();
+                    setInput("");
+                    inputRef.current?.focus();
+                  }}
+                  className="chat-icon"
                 >
-                  {isLoading ? <Loader2 size={18} className="animate-spin" /> : <Send size={16} className="mr-0.5 mt-0.5" />}
+                  <RotateCcw size={17} />
                 </button>
+                <button
+                  aria-label="Close assistant"
+                  onClick={() => setIsOpen(false)}
+                  className="chat-icon"
+                >
+                  <X size={20} />
+                </button>
+              </header>
+              <div
+                ref={listRef}
+                className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain p-5"
+                data-lenis-prevent
+                role="log"
+                aria-label="Conversation"
+                aria-live="polite"
+              >
+                {messages.length === 0 && (
+                  <div className="py-6">
+                    <p className="text-xs uppercase tracking-[.2em] text-[#aab6ff]">
+                      A little more about Muazam
+                    </p>
+                    <h3 className="mt-3 text-2xl font-medium leading-tight text-white">
+                      What would you
+                      <br />
+                      like to know?
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-white/55">
+                      Ask about my AI projects, technical skills, or experience.
+                    </p>
+                    <div className="mt-7 grid gap-2">
+                      {questions.map((q) => (
+                        <button
+                          key={q}
+                          onClick={() => send(q)}
+                          disabled={busy}
+                          className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-left text-xs text-white/80 transition hover:border-[#b072ff]/40 hover:bg-white/[0.07]"
+                        >
+                          {q}
+                          <ArrowUpRight size={14} />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {messages.map((message) => {
+                  const text = message.parts
+                    .filter((part) => part.type === "text")
+                    .map((part) => part.text)
+                    .join("");
+                  if (!text) return null;
+                  return (
+                    <div
+                      key={message.id}
+                      className={`chat-message ${message.role === "user" ? "chat-user" : "chat-assistant"}`}
+                    >
+                      <span className="mb-2 block text-[10px] uppercase tracking-widest text-white/45">
+                        {message.role === "user" ? "You" : "Assistant"}
+                      </span>
+                      <ReactMarkdown>{text}</ReactMarkdown>
+                    </div>
+                  );
+                })}
+                {busy && (
+                  <p
+                    role="status"
+                    className="flex items-center gap-2 text-xs text-white/60"
+                  >
+                    <Loader2 size={14} className="animate-spin" />
+                    {status === "submitted" ? "Thinking…" : "Writing…"}
+                  </p>
+                )}
+                {error && (
+                  <div
+                    role="alert"
+                    className="rounded-xl border border-rose-300/20 bg-rose-300/5 p-4 text-xs leading-relaxed text-rose-100"
+                  >
+                    <p>
+                      The assistant couldn’t finish that request. Try again
+                      shortly, or{" "}
+                      <a
+                        className="underline"
+                        href="mailto:muazamalisarwarofficial@gmail.com"
+                      >
+                        email Muazam
+                      </a>
+                      .
+                    </p>
+                    <button
+                      disabled={busy}
+                      onClick={() => {
+                        clearError();
+                        void regenerate();
+                      }}
+                      className="mt-3 font-medium underline underline-offset-4"
+                    >
+                      Retry response
+                    </button>
+                  </div>
+                )}
+              </div>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  send(input);
+                }}
+                className="border-t border-white/10 p-4"
+              >
+                <div className="flex items-center gap-2 rounded-2xl border border-white/15 bg-white/5 p-2 focus-within:border-[#a998e6]/60">
+                  <input
+                    ref={inputRef}
+                    aria-label="Message for portfolio assistant"
+                    maxLength={4000}
+                    value={input}
+                    onChange={(e) => setInput(e.target.value)}
+                    placeholder="Ask about Muazam…"
+                    className="min-w-0 flex-1 bg-transparent px-2 py-2 text-sm text-white outline-none placeholder:text-white/35"
+                  />
+                  {busy ? (
+                    <button
+                      type="button"
+                      aria-label="Stop response"
+                      className="chat-send"
+                      onClick={() => void stop()}
+                    >
+                      <Square size={15} />
+                    </button>
+                  ) : (
+                    <button
+                      type="submit"
+                      aria-label="Send message"
+                      disabled={!input.trim()}
+                      className="chat-send"
+                    >
+                      <Send size={17} />
+                    </button>
+                  )}
+                </div>
+                <p className="mt-2 text-center text-[10px] text-white/40">
+                  AI responses may be imperfect. Verify details with my CV.
+                </p>
               </form>
-            </div>
-          </motion.div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
-
-      {/* Toggle Button */}
       <motion.button
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-6 right-5 sm:right-8 z-50 flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-tr from-[#61bafb] to-[#b072ff] text-white shadow-[0_8px_30px_rgba(176,114,255,0.5)] border border-white/20"
+        ref={toggleRef}
+        aria-label="Open portfolio assistant"
+        aria-expanded={isOpen}
+        whileHover={reduced ? {} : { scale: 1.06 }}
+        whileTap={{ scale: 0.96 }}
+        onClick={() => setIsOpen(true)}
+        className="fixed bottom-6 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full border border-white/25 bg-gradient-to-br from-[#61bafb] to-[#a77be9] text-white shadow-[0_8px_30px_rgba(130,110,220,0.35)] sm:right-8"
       >
-        {isOpen ? <X size={24} /> : <MessageCircle size={28} />}
+        <MessageCircle size={25} />
       </motion.button>
     </>
   );

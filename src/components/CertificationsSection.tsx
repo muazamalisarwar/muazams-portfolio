@@ -1,5 +1,6 @@
 'use client';
 import { useRef, useState, useEffect } from 'react';
+import { useStackedCards } from '@/hooks/useStackedCards';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import FadeIn from './FadeIn';
 import { Award, Eye, X } from 'lucide-react';
@@ -20,26 +21,20 @@ const CertificationCard = ({ cert, index, total, onView }: CertificationCardProp
     offset: ['start end', 'start start'],
   });
 
-  const targetScale = 1 - (total - 1 - index) * 0.03;
+  const targetScale = Math.max(0.9, 1 - (total - 1 - index) * 0.015);
   const scale = useTransform(scrollYProgress, [0, 1], [1, targetScale]);
 
-  const [isMobile, setIsMobile] = useState(false);
-  useEffect(() => {
-    setIsMobile(window.innerWidth < 768);
-    const handleResize = () => setIsMobile(window.innerWidth < 768);
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+  const stacked = useStackedCards();
 
   return (
     <div
       ref={cardRef}
-      className="relative md:sticky md:top-32 w-full h-auto md:h-[40vh] mb-8 md:mb-0"
-      style={{ top: !isMobile ? `${96 + index * 28}px` : undefined }}
+      className="stack-card relative md:sticky md:top-32 w-full h-auto md:h-[40vh] mb-8 md:mb-0"
+      style={{ top: stacked ? `${88 + Math.min(index, 3) * 16}px` : undefined }}
     >
       <motion.article
-        style={!isMobile ? { scale } : {}}
-        className="origin-top mx-auto max-w-5xl w-full flex flex-col sm:flex-row items-center sm:items-start sm:justify-between gap-5 sm:gap-8 p-6 sm:p-8 md:p-10 rounded-[32px] sm:rounded-[40px] bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)]"
+        style={stacked ? { scale } : {}}
+        className="glass-card origin-top mx-auto max-w-5xl w-full flex flex-col sm:flex-row items-center sm:items-start sm:justify-between gap-5 sm:gap-8 p-6 sm:p-8 md:p-10 rounded-[32px] sm:rounded-[40px] bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)]"
       >
         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-8 w-full sm:w-auto text-center sm:text-left">
           <div className="shrink-0 rounded-full border border-white/10 p-4 sm:p-5 bg-white/5 flex items-center justify-center">
@@ -90,6 +85,8 @@ const CertificationsSection = () => {
   const [selectedCert, setSelectedCert] = useState<string | null>(null);
 
   useEffect(() => {
+    const close = (event: KeyboardEvent) => { if (event.key === 'Escape') setSelectedCert(null); };
+    document.addEventListener('keydown', close);
     if (selectedCert) {
       document.body.style.overflow = 'hidden';
     } else {
@@ -97,6 +94,7 @@ const CertificationsSection = () => {
     }
     return () => {
       document.body.style.overflow = 'unset';
+      document.removeEventListener('keydown', close);
     };
   }, [selectedCert]);
 
@@ -108,7 +106,7 @@ const CertificationsSection = () => {
       <FadeIn y={80}>
         <h2
           className="text-center font-black uppercase tracking-tight leading-none text-[#D7E2EA] mb-16 sm:mb-20 md:mb-28"
-          style={{ fontSize: 'clamp(2.5rem, 10vw, 130px)' }}
+          style={{ fontSize: 'clamp(2.5rem, 10vw, 108px)' }}
         >
           Certifications
         </h2>
@@ -132,7 +130,8 @@ const CertificationsSection = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-8 bg-black/80 backdrop-blur-sm"
+            role="dialog" aria-label="Certificate preview" aria-modal="true"
+            className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6 md:p-8 bg-black/80 backdrop-blur-sm"
             onClick={() => setSelectedCert(null)}
           >
             <motion.div
@@ -144,12 +143,13 @@ const CertificationsSection = () => {
               onClick={(e) => e.stopPropagation()}
             >
               <button
+                aria-label="Close certificate"
                 onClick={() => setSelectedCert(null)}
                 className="absolute top-4 right-4 z-10 p-2 rounded-full bg-black/50 text-white/80 hover:text-white hover:bg-black/80 transition-colors backdrop-blur-md border border-white/10"
               >
                 <X size={24} />
               </button>
-              <div className="w-full h-full overflow-auto flex items-center justify-center p-4 sm:p-8">
+              <div data-lenis-prevent className="w-full h-full overflow-auto flex items-center justify-center p-4 sm:p-8">
                 <img
                   src={selectedCert}
                   alt="Certificate"

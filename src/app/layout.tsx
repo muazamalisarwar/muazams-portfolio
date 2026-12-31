@@ -3,6 +3,7 @@ import localFont from 'next/font/local';
 import './globals.css';
 import ParticleBackground from '@/components/ParticleBackground';
 import SmoothScroll from '@/components/SmoothScroll';
+import ScrollProgress from '@/components/ScrollProgress';
 import AIChatWidget from '@/components/AIChatWidget';
 
 const kanit = localFont({
@@ -34,6 +35,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${kanit.className} antialiased text-[#D7E2EA]`}>
         <SmoothScroll>
+          <ScrollProgress />
           <ParticleBackground />
           <div className="relative z-10 flex flex-col min-h-screen">
             {children}

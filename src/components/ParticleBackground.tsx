@@ -6,16 +6,18 @@ const ParticleBackground = () => {
   const mountRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!mountRef.current) return;
+    if (!mountRef.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const mount = mountRef.current;
 
     // 1. Setup Scene, Camera, Renderer
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    let renderer: THREE.WebGLRenderer;
+    try { renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false }); } catch { return; }
     
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    mountRef.current.appendChild(renderer.domElement);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    mount.appendChild(renderer.domElement);
 
     // 2. Create Particles
     // Circular particle texture with glowing effect
@@ -123,8 +125,9 @@ const ParticleBackground = () => {
     let lastScrollY = window.scrollY;
     let scrollVelocity = 0;
 
+    let frame = 0;
     const animate = () => {
-      requestAnimationFrame(animate);
+      frame = requestAnimationFrame(animate);
       const elapsedTime = clock.getElapsedTime();
 
       // Calculate scroll velocity
@@ -157,10 +160,9 @@ const ParticleBackground = () => {
       window.removeEventListener('resize', handleResize);
       document.removeEventListener('mousemove', onDocumentMouseMove);
       
-      if (mountRef.current) {
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-        mountRef.current.removeChild(renderer.domElement);
-      }
+      cancelAnimationFrame(frame);
+      renderer.domElement.remove();
+      particleTexture.dispose();
       particleMeshes.forEach(({ mesh }) => {
         mesh.geometry.dispose();
         (mesh.material as THREE.Material).dispose();

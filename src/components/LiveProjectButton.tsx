@@ -10,6 +10,7 @@ const LiveProjectButton = ({
   href = '#',
   className = '',
 }: LiveProjectButtonProps) => {
+  if (!href || href === '#') return <span className={`text-sm text-white/45 ${className}`}>Details coming soon</span>;
   return (
     <a
       href={href}

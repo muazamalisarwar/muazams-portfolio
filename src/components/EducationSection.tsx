@@ -125,7 +125,7 @@ const EducationSection = () => {
                     isEven ? 'md:pr-16 lg:pr-24 text-left md:text-right' : 'md:pl-16 lg:pl-24 text-left'
                   }`}
                 >
-                  <article className="group flex flex-col gap-4 sm:gap-6 p-6 sm:p-8 md:p-10 rounded-[24px] sm:rounded-[32px] bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.2)] hover:bg-white/10 transition-colors duration-500">
+                  <article className="glass-card group flex flex-col gap-4 sm:gap-6 p-6 sm:p-8 md:p-10 rounded-[24px] sm:rounded-[32px] bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.2)] hover:bg-white/10 transition-colors duration-500">
                     <div className="flex flex-col gap-1">
                       <h3
                         className="font-medium uppercase text-[#D7E2EA] leading-tight"
