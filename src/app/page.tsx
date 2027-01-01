@@ -14,11 +14,11 @@ export default function Home() {
       style={{ overflowX: 'clip' }}
     >
       <HeroSection />
+      <ProjectsSection />
       <AboutSection />
       <ExperienceSection />
       <EducationSection />
       <ServicesSection />
-      <ProjectsSection />
       <CertificationsSection />
       <ContactSection />
     </main>

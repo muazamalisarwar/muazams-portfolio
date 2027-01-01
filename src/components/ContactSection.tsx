@@ -3,6 +3,7 @@ import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import Magnet from "./Magnet";
 import FadeIn from "./FadeIn";
+import SectionHeading from "./SectionHeading";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 
 const ContactSection = () => {
@@ -65,14 +66,7 @@ const ContactSection = () => {
       className="relative w-full bg-transparent px-5 sm:px-8 md:px-10 pt-24 sm:pt-28 md:pt-32 pb-16 sm:pb-20"
     >
       {/* Heading */}
-      <FadeIn y={80}>
-        <h2
-          className="hero-heading text-center font-black uppercase tracking-tight leading-none mb-16 sm:mb-20 md:mb-28"
-          style={{ fontSize: "clamp(3rem, 12vw, 160px)" }}
-        >
-          Get in touch
-        </h2>
-      </FadeIn>
+      <SectionHeading number="07" label="Start a conversation" title="Get in touch" description="Have an AI project in mind? Let’s talk about what you want to build." />
 
       <div className="mx-auto flex flex-col lg:flex-row max-w-7xl gap-10 lg:gap-14">
         {/* Left side: Form */}

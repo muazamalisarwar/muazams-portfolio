@@ -2,7 +2,7 @@
 import { useRef } from 'react';
 import { useStackedCards } from '@/hooks/useStackedCards';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import FadeIn from './FadeIn';
+import SectionHeading from './SectionHeading';
 import { PORTFOLIO_DATA } from '@/data/portfolio';
 
 interface ExperienceCardProps {
@@ -31,7 +31,7 @@ const ExperienceCard = ({ exp, index, total }: ExperienceCardProps) => {
       style={{ top: stacked ? `${88 + Math.min(index, 3) * 16}px` : undefined }}
     >
       <motion.article
-        style={{ scale }}
+        style={stacked ? { scale } : undefined}
         className="glass-card origin-top mx-auto max-w-5xl w-full h-full md:overflow-y-auto scrollbar-thin scrollbar-thumb-white/10 flex flex-col md:flex-row items-start gap-6 sm:gap-10 md:gap-14 p-6 sm:p-10 md:p-12 rounded-[32px] sm:rounded-[40px] bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)]"
       >
         <div className="md:w-1/3 shrink-0 flex flex-col gap-2">
@@ -85,14 +85,7 @@ const ExperienceSection = () => {
       id="experience"
       className="relative w-full bg-transparent px-5 sm:px-8 md:px-10 py-20 sm:py-24 md:py-32"
     >
-      <FadeIn y={80}>
-        <h2
-          className="text-center font-black uppercase text-[#D7E2EA] mb-16 sm:mb-20 md:mb-28 leading-none"
-          style={{ fontSize: 'clamp(2.5rem, 10vw, 108px)' }}
-        >
-          Experience
-        </h2>
-      </FadeIn>
+      <SectionHeading number="03" label="Industry experience" title="Experience" description="Applied AI, document intelligence, and backend development." />
 
       <div ref={containerRef} className="mx-auto max-w-5xl relative pb-20">
         {PORTFOLIO_DATA.experience.map((exp, i) => (

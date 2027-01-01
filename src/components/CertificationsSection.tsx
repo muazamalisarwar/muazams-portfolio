@@ -2,7 +2,7 @@
 import { useRef, useState, useEffect } from 'react';
 import { useStackedCards } from '@/hooks/useStackedCards';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
-import FadeIn from './FadeIn';
+import SectionHeading from './SectionHeading';
 import { Award, Eye, X } from 'lucide-react';
 import { PORTFOLIO_DATA } from '@/data/portfolio';
 
@@ -33,7 +33,7 @@ const CertificationCard = ({ cert, index, total, onView }: CertificationCardProp
       style={{ top: stacked ? `${88 + Math.min(index, 3) * 16}px` : undefined }}
     >
       <motion.article
-        style={{ scale }}
+        style={stacked ? { scale } : undefined}
         className="glass-card origin-top mx-auto max-w-5xl w-full flex flex-col sm:flex-row items-center sm:items-start sm:justify-between gap-5 sm:gap-8 p-6 sm:p-8 md:p-10 rounded-[32px] sm:rounded-[40px] bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)]"
       >
         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-8 w-full sm:w-auto text-center sm:text-left">
@@ -83,6 +83,8 @@ const CertificationCard = ({ cert, index, total, onView }: CertificationCardProp
 const CertificationsSection = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [selectedCert, setSelectedCert] = useState<string | null>(null);
+  const [showAll, setShowAll] = useState(false);
+  const visibleCertificates = showAll ? PORTFOLIO_DATA.certifications : PORTFOLIO_DATA.certifications.slice(0, 6);
 
   useEffect(() => {
     const close = (event: KeyboardEvent) => { if (event.key === 'Escape') setSelectedCert(null); };
@@ -103,26 +105,21 @@ const CertificationsSection = () => {
       id="certifications"
       className="relative w-full bg-transparent px-5 sm:px-8 md:px-10 py-20 sm:py-24 md:py-32"
     >
-      <FadeIn y={80}>
-        <h2
-          className="text-center font-black uppercase tracking-tight leading-none text-[#D7E2EA] mb-16 sm:mb-20 md:mb-28"
-          style={{ fontSize: 'clamp(2.5rem, 10vw, 108px)' }}
-        >
-          Certifications
-        </h2>
-      </FadeIn>
+      <SectionHeading number="06" label="Continuous learning" title="Certifications" description="Focused learning across AI, engineering, and software development." />
 
       <div ref={containerRef} className="mx-auto max-w-5xl relative pb-20">
-        {PORTFOLIO_DATA.certifications.map((cert, i) => (
+        {visibleCertificates.map((cert, i) => (
           <CertificationCard
             key={cert.name}
             cert={cert}
             index={i}
-            total={PORTFOLIO_DATA.certifications.length}
+            total={visibleCertificates.length}
             onView={(image) => setSelectedCert(image)}
           />
         ))}
       </div>
+
+      {!showAll && <button type="button" className="archive-link" onClick={() => setShowAll(true)}>View all {PORTFOLIO_DATA.certifications.length} certifications <span aria-hidden="true">+</span></button>}
 
       <AnimatePresence>
         {selectedCert && (
