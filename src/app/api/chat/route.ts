@@ -62,7 +62,7 @@ export async function POST(req: Request) {
     return new Response(unavailable, { status: 503 });
 
   try {
-    const result = await generateText({
+    const options = {
       model: process.env.GROQ_API_KEY
         ? groq(process.env.GROQ_MODEL || "llama-3.3-70b-versatile")
         : google(process.env.GOOGLE_AI_MODEL || "gemini-flash-latest"),
@@ -72,7 +72,17 @@ export async function POST(req: Request) {
       maxOutputTokens: 1600,
       maxRetries: 0,
       abortSignal: AbortSignal.any([req.signal, AbortSignal.timeout(20000)]),
-    });
+    };
+    let result;
+    try {
+      result = await generateText(options);
+    } catch (error) {
+      // A configured model can be retired or unavailable to this Groq account.
+      // Retry only model-not-found responses, never authentication or quota errors.
+      if (!process.env.GROQ_API_KEY || !APICallError.isInstance(error) || error.statusCode !== 404)
+        throw error;
+      result = await generateText({ ...options, model: groq("llama-3.1-8b-instant") });
+    }
     if (!result.text.trim()) return new Response(unavailable, { status: 503 });
     const stream = createUIMessageStream({
       execute: ({ writer }) => {
