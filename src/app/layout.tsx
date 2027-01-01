@@ -6,14 +6,18 @@ import SmoothScroll from '@/components/SmoothScroll';
 import ScrollProgress from '@/components/ScrollProgress';
 import AIChatWidget from '@/components/AIChatWidget';
 
-const manrope = localFont({
+const kanit = localFont({
   display: 'swap',
   src: [
-    { path: '../../node_modules/@fontsource/manrope/files/manrope-latin-400-normal.woff2', weight: '400', style: 'normal' },
-    { path: '../../node_modules/@fontsource/manrope/files/manrope-latin-500-normal.woff2', weight: '500', style: 'normal' },
-    { path: '../../node_modules/@fontsource/manrope/files/manrope-latin-600-normal.woff2', weight: '600', style: 'normal' },
-    { path: '../../node_modules/@fontsource/manrope/files/manrope-latin-700-normal.woff2', weight: '700', style: 'normal' },
-    { path: '../../node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2', weight: '800', style: 'normal' },
+    { path: '../../node_modules/@fontsource/kanit/files/kanit-latin-100-normal.woff2', weight: '100', style: 'normal' },
+    { path: '../../node_modules/@fontsource/kanit/files/kanit-latin-200-normal.woff2', weight: '200', style: 'normal' },
+    { path: '../../node_modules/@fontsource/kanit/files/kanit-latin-300-normal.woff2', weight: '300', style: 'normal' },
+    { path: '../../node_modules/@fontsource/kanit/files/kanit-latin-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: '../../node_modules/@fontsource/kanit/files/kanit-latin-500-normal.woff2', weight: '500', style: 'normal' },
+    { path: '../../node_modules/@fontsource/kanit/files/kanit-latin-600-normal.woff2', weight: '600', style: 'normal' },
+    { path: '../../node_modules/@fontsource/kanit/files/kanit-latin-700-normal.woff2', weight: '700', style: 'normal' },
+    { path: '../../node_modules/@fontsource/kanit/files/kanit-latin-800-normal.woff2', weight: '800', style: 'normal' },
+    { path: '../../node_modules/@fontsource/kanit/files/kanit-latin-900-normal.woff2', weight: '900', style: 'normal' },
   ],
 });
 
@@ -29,7 +33,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${manrope.className} antialiased text-[#D7E2EA]`}>
+      <body className={`${kanit.className} antialiased text-[#D7E2EA]`}>
         <SmoothScroll>
           <ScrollProgress />
           <div className="portfolio-background" aria-hidden="true" />

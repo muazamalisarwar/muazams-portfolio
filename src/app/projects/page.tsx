@@ -246,7 +246,7 @@ export default function ProjectsPage() {
   );
 
   return (
-    <main id="top" className="project-archive min-h-screen bg-transparent text-[#D7E2EA] selection:bg-[#D7E2EA] selection:text-[#0C0C0C]">
+    <main id="top" className="min-h-screen bg-[#0C0C0C] text-[#D7E2EA] selection:bg-[#D7E2EA] selection:text-[#0C0C0C]">
       <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:px-10 md:py-32">
         {/* Back Button */}
         <Link
@@ -261,10 +261,10 @@ export default function ProjectsPage() {
         <FadeIn y={30}>
           <div className="mb-16 md:mb-24">
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-black uppercase tracking-tight mb-4">
-              Project archive
+              ls ./projects
             </h1>
             <p className="text-[#D7E2EA]/60 text-lg md:text-xl font-light">
-              Featured AI work and{" "}
+              <span className="text-[#00ff41]">#</span> Featured AI work and{" "}
               {ALL_PROJECTS.length} software projects.
             </p>
           </div>
@@ -298,7 +298,7 @@ export default function ProjectsPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {filteredProjects.map((project, i) => (
             <FadeIn key={project.id} delay={i * 0.05} y={30}>
-              <div className="glass-card group flex h-full flex-col justify-between rounded-[24px] bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] p-6 transition-all duration-500 hover:bg-white/10 hover:-translate-y-2 hover:border-white/20">
+              <div className="group flex h-full flex-col justify-between rounded-[24px] bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] p-6 transition-all duration-500 hover:bg-white/10 hover:-translate-y-2 hover:border-white/20">
                 {/* Box Header */}
                 <div className="flex items-start justify-between mb-8">
                   <span
@@ -319,9 +319,9 @@ export default function ProjectsPage() {
 
                 {/* Content */}
                 <div className="mb-8">
-                  <h3 className="text-xl md:text-2xl font-medium leading-tight text-white group-hover:text-[#D7E2EA] transition-colors">
+                  <h4 className="text-xl md:text-2xl font-medium leading-tight text-white group-hover:text-[#D7E2EA] transition-colors">
                     {project.title}
-                  </h3>
+                  </h4>
                 </div>
 
                 {/* Box Footer */}

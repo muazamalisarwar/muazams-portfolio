@@ -20,7 +20,7 @@ export default function ProjectCard({ project, index = 0, stacked = false }: { p
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start start'] });
   const scale = useTransform(scrollYProgress, [0, 1], [1, .985]);
   return (
-    <div ref={ref} className={stacked ? 'stack-card project-stack' : 'project-grid-item'} style={stacked && enabled ? { top: 88 + index * 16 } : undefined}>
+    <div ref={ref} className={stacked ? 'stack-card project-stack' : 'project-grid-item'} style={stacked && enabled ? { top: 88 + Math.min(index, 3) * 16 } : undefined}>
       <motion.article className={`project-card ${project.liveUrl ? 'project-card-featured' : ''}`} style={stacked && enabled ? { scale } : undefined}>
         <div className="project-card-top"><span className="project-index">{String(index + 1).padStart(2, '0')} / {project.liveUrl ? 'Featured application' : project.context.includes('Internship') ? 'Industry contribution' : 'Selected project'}</span>{project.liveUrl ? <span className="live-label"><span /> Live</span> : <Code2 size={21} aria-hidden="true" />}</div>
         <div className="project-card-main"><div><p className="project-context">{project.context}</p><h3>{project.name}</h3>{project.subtitle && <p className="project-subtitle">{project.subtitle}</p>}</div><p className="project-description">{project.description}</p></div>

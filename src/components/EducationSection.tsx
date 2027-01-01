@@ -3,7 +3,7 @@ import { useRef } from 'react';
 import { gsap } from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import SectionHeading from './SectionHeading';
+import FadeIn from './FadeIn';
 import { PORTFOLIO_DATA } from '@/data/portfolio';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -16,11 +16,6 @@ const EducationSection = () => {
 
   useGSAP(() => {
     if (!containerRef.current || !lineRef.current) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      gsap.set(lineRef.current, { scaleY: 1 });
-      gsap.set(cardsRef.current.filter(Boolean), { opacity: 1, x: 0, scale: 1 });
-      return;
-    }
 
     // Animate the central connecting line
     gsap.to(lineRef.current, {
@@ -65,9 +60,9 @@ const EducationSection = () => {
 
       // Animate the node (glow effect) when the line reaches it
       gsap.to(node, {
-        backgroundColor: '#a4cebe',
-        borderColor: '#799b91',
-        boxShadow: '0 0 20px 2px rgba(164, 206, 190, 0.6)',
+        backgroundColor: '#b072ff',
+        borderColor: '#61bafb',
+        boxShadow: '0 0 20px 2px rgba(176, 114, 255, 0.6)',
         duration: 0.4,
         ease: 'power2.out',
         scrollTrigger: {
@@ -84,7 +79,14 @@ const EducationSection = () => {
       id="education"
       className="relative w-full bg-transparent px-5 sm:px-8 md:px-10 py-20 sm:py-24 md:py-32 overflow-hidden"
     >
-      <SectionHeading number="04" label="The foundation" title="Education" description="Computer science foundations. A focus on continuous learning." />
+      <FadeIn y={80}>
+        <h2
+          className="text-center font-black uppercase text-[#D7E2EA] mb-20 sm:mb-28 md:mb-36 leading-none"
+          style={{ fontSize: 'clamp(2.5rem, 10vw, 130px)' }}
+        >
+          Education
+        </h2>
+      </FadeIn>
 
       <div ref={containerRef} className="mx-auto max-w-6xl relative pb-20">
         {/* Base Timeline Line (Muted) */}
@@ -93,7 +95,7 @@ const EducationSection = () => {
         {/* Active Timeline Line (Glowing) */}
         <div
           ref={lineRef}
-          className="absolute left-[30px] md:left-1/2 top-0 bottom-0 w-[4px] bg-gradient-to-b from-[#799b91] to-[#a4cebe] -translate-x-1/2 origin-top scale-y-0 shadow-[0_0_15px_rgba(164,206,190,0.6)] rounded-full z-10"
+          className="absolute left-[30px] md:left-1/2 top-0 bottom-0 w-[4px] bg-gradient-to-b from-[#61bafb] to-[#b072ff] -translate-x-1/2 origin-top scale-y-0 shadow-[0_0_15px_rgba(176,114,255,0.6)] rounded-full z-10"
         />
 
         <div className="flex flex-col gap-16 sm:gap-24 md:gap-32">
@@ -153,7 +155,7 @@ const EducationSection = () => {
                       
                       {edu.cgpa && (
                         <p className="font-medium text-[#D7E2EA]/90" style={{ fontSize: 'clamp(0.9rem, 1.2vw, 1.1rem)' }}>
-                          CGPA: <span className="font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#799b91] to-[#a4cebe]">{edu.cgpa}</span>
+                          CGPA: <span className="font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#61bafb] to-[#b072ff]">{edu.cgpa}</span>
                         </p>
                       )}
 
