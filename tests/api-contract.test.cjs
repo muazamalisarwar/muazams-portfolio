@@ -114,6 +114,23 @@ test("chat respects the Groq model override", async () => {
   })(request(question));
   assert.equal(response.status, 200);
 });
+test("chat identifies provider failures without exposing upstream secrets", async () => {
+  const response = await route(chatFile, {
+    env: { GROQ_API_KEY: "unit-test" },
+    generateText: async () => {
+      throw new ai.APICallError({
+        message: "sensitive upstream details",
+        url: "https://api.groq.com/openai/v1/chat/completions",
+        requestBodyValues: {}, statusCode: 400,
+        responseBody: "sensitive upstream details",
+      });
+    },
+  })(request(question));
+  assert.equal(response.status, 503);
+  assert.equal(response.headers.get("X-Assistant-Provider"), "groq");
+  assert.equal(response.headers.get("X-Assistant-Upstream-Status"), "400");
+  assert.doesNotMatch(await response.text(), /sensitive upstream/);
+});
 test("chat returns 503 when the provider returns no text", async () => {
   const response = await route(chatFile, {
     env: { GOOGLE_GENERATIVE_AI_API_KEY: "unit-test" },

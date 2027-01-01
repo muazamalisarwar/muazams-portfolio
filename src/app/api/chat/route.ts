@@ -89,6 +89,15 @@ export async function POST(req: Request) {
       ? error.statusCode === 429 ? 'rate-limited' : error.statusCode === 401 || error.statusCode === 403 ? 'provider-auth' : 'provider-error'
       : error instanceof Error && (error.name === 'TimeoutError' || error.name === 'AbortError') ? 'timeout' : 'unavailable';
     console.error('Portfolio assistant request failed:', reason);
-    return new Response(unavailable, { status: 503, headers: { 'X-Assistant-Status': reason } });
+    return new Response(unavailable, {
+      status: 503,
+      headers: {
+        'X-Assistant-Status': reason,
+        'X-Assistant-Provider': process.env.GROQ_API_KEY ? 'groq' : 'google',
+        ...(APICallError.isInstance(error) && error.statusCode
+          ? { 'X-Assistant-Upstream-Status': String(error.statusCode) }
+          : {}),
+      },
+    });
   }
 }
