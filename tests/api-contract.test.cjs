@@ -97,7 +97,7 @@ test("chat prefers Groq when both provider keys are configured", async () => {
     env: { GROQ_API_KEY: "unit-test", GOOGLE_GENERATIVE_AI_API_KEY: "legacy-test" },
     generateText: async (options) => {
       assert.equal(options.model.provider, "groq");
-      assert.equal(options.model.model, "llama-3.3-70b-versatile");
+      assert.equal(options.model.model, "openai/gpt-oss-20b");
       return { text: "Muazam builds AI applications." };
     },
   })(request(question));
@@ -131,22 +131,20 @@ test("chat identifies provider failures without exposing upstream secrets", asyn
   assert.equal(response.headers.get("X-Assistant-Upstream-Status"), "400");
   assert.doesNotMatch(await response.text(), /sensitive upstream/);
 });
-test("chat falls back when the configured Groq model is unavailable", async () => {
+test("chat does not retry unavailable models with unconfigured alternatives", async () => {
   let calls = 0;
   const response = await route(chatFile, {
     env: { GROQ_API_KEY: "unit-test", GROQ_MODEL: "retired-model" },
     generateText: async (options) => {
       calls++;
-      if (calls === 1) throw new ai.APICallError({
+      throw new ai.APICallError({
         message: "Model not found", url: "https://api.groq.com/openai/v1/chat/completions",
         requestBodyValues: {}, statusCode: 404,
       });
-      assert.equal(options.model.model, "llama-3.1-8b-instant");
-      return { text: "Muazam builds AI applications." };
     },
   })(request(question));
-  assert.equal(calls, 2);
-  assert.equal(response.status, 200);
+  assert.equal(calls, 1);
+  assert.equal(response.status, 503);
 });
 test("chat returns 503 when the provider returns no text", async () => {
   const response = await route(chatFile, {
